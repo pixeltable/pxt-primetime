@@ -57,7 +57,7 @@ class ClassScenes(
     audio = pxtf.video.extract_audio(video_segment)
     transcription = pxtf.whisper.transcribe(audio, model='base')
     transcript_text = transcription.text.astype(pxt.String)
-    beginning_frame = video_segment.extract_frame(timestamp=5)
+    beginning_frame = video_segment.extract_frame(timestamp=0)
     prompt_text = pxtf.string.format(
         PROMPT,
         title=ClassVids.title,
@@ -66,14 +66,18 @@ class ClassScenes(
     )
     prompt_response = pxtf.gemini.generate_content(
         contents=[prompt_text, beginning_frame],
-        model='gemini-2.0-flash',
+        model='gemini-3.8-flash',
     )
     scene_prompt = prompt_response['candidates'][0]['content']['parts'][0]['text']
-    # Inserts should pass on_error='ignore'. pxt.Column cannot set it.
-    scene_image = pxtf.gemini.generate_images(
-        prompt=scene_prompt,
-        model='imagen-4.0-fast-generate-001',
+    # The insert passes on_error='ignore' so one failed image doesn't stop the row.
+    image_response = pxtf.gemini.generate_content(
+        contents=scene_prompt,
+        model='gemini-3.1-flash-image',
+        config={'response_modalities': ['IMAGE'], 'image_config': {'aspect_ratio': '16:9'}},
     )
+    scene_image = (
+        image_response['candidates'][0]['content']['parts'][0]['inline_data']['data']
+    ).astype(pxt.Image | None)
 
 
 class ClassSentences(
