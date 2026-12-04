@@ -24,7 +24,7 @@ Build multimodal AI applications with Pixeltable. Learn data-centric workflows, 
   ```
 
    `uv` creates a `.venv` folder and installs all dependencies.
-   **If you already have Pixeltable installed**, `uv sync` will upgrade it to the required version (0.7.21) along with all other dependencies.
+   **If you already have Pixeltable installed**, `uv sync` will upgrade it to the required version (0.7.26) along with all other dependencies.
 
 3. Configure API keys: 
 
@@ -52,11 +52,11 @@ Build multimodal AI applications with Pixeltable. Learn data-centric workflows, 
 
 ## Dependencies
 
-All dependencies are automatically installed when you run `uv sync` (see Setup section above). This project uses **Pixeltable v0.7.21**. The following is a reference of what gets installed - you don't need to install these manually:
+All dependencies are automatically installed when you run `uv sync` (see Setup section above). This project uses **Pixeltable v0.7.26**. The following is a reference of what gets installed - you don't need to install these manually:
 
 ### Core Dependencies
 
-- **pixeltable** (==0.7.21): Primary library for this project. Provides table, view, and computed column functionality. Class schemas live in `app.py` and are applied with `pxt schema update`.
+- **pixeltable** (==0.7.26): Primary library for this project. Provides table, view, and computed column functionality. Class schemas live in `app.py` and are applied with `pxt schema update`.
 
 ### Video Processing
 

@@ -5,7 +5,7 @@ description = "Build multimodal AI applications with Pixeltable"
 requires-python = ">=3.11"
 dependencies = [
     "pytube",
-    "pixeltable==0.7.21",
+    "pixeltable==0.7.26",
     "scenedetect",
     "opencv-python",
     "sentence-transformers>=5.4",
