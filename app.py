@@ -40,7 +40,7 @@ class ClassFrames(
     iterator=pxtf.video.frame_iterator(ClassVids.video, num_frames=10),
 ):
     __indexes__ = [
-        pxt.EmbeddingIndex(frame, embedding=clip_fn, name='frame_clip')  # type: ignore[name-defined]
+        pxt.EmbeddingIndex(frame, embedding=clip_fn, name='frame_clip')
     ]
 
 
@@ -89,14 +89,5 @@ class ClassSentences(
     ),
 ):
     __indexes__ = [
-        pxt.EmbeddingIndex(text, embedding=sentence_fn, name='sentences_embed')  # type: ignore[name-defined]
+        pxt.EmbeddingIndex(text, embedding=sentence_fn, name='sentences_embed')
     ]
-
-
-# Defining ClassSentences resolves ClassScenes while that class is still unbound, and Pixeltable
-# rewrites the scene iterator in place. Rebuild it so schema update binds scene times to class_vids.
-ClassScenes.__table_spec__['iterator'] = pxtf.video.video_splitter(
-    video=ClassVids.video,
-    segment_times=ClassVids.scenes[1:].start_time,
-    mode='fast',
-)
