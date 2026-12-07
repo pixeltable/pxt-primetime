@@ -4,7 +4,7 @@ Build multimodal AI applications with Pixeltable. Learn data-centric workflows, 
 
 ## Prerequisites
 
-- Python 3.10+  
+- Python 3.11+  
 - [uv](https://docs.astral.sh/uv/) - Fast Python package installer (`pip install uv` or `brew install uv`)  
 - [ffmpeg](https://ffmpeg.org/) - Required for video processing (`brew install ffmpeg` on macOS, `apt install ffmpeg` on Linux)  
 
@@ -24,7 +24,7 @@ Build multimodal AI applications with Pixeltable. Learn data-centric workflows, 
   ```
 
    `uv` creates a `.venv` folder and installs all dependencies.
-   **If you already have Pixeltable installed**, `uv sync` will upgrade it to the required version (>=0.5.13) along with all other dependencies.
+   **If you already have Pixeltable installed**, `uv sync` will upgrade it to the required version (0.7.26) along with all other dependencies.
 
 3. Configure API keys: 
 
@@ -52,11 +52,11 @@ Build multimodal AI applications with Pixeltable. Learn data-centric workflows, 
 
 ## Dependencies
 
-All dependencies are automatically installed when you run `uv sync` (see Setup section above). This project uses **Pixeltable v0.5.15**. The following is a reference of what gets installed - you don't need to install these manually:
+All dependencies are automatically installed when you run `uv sync` (see Setup section above). This project uses **Pixeltable v0.7.26**. The following is a reference of what gets installed - you don't need to install these manually:
 
 ### Core Dependencies
 
-- **pixeltable** (>=0.5.15): Primary library for this project. Provides table, view, and computed column functionality.
+- **pixeltable** (==0.7.26): Primary library for this project. Provides table, view, and computed column functionality. Class schemas live in `app.py` and are applied with `pxt schema update`.
 
 ### Video Processing
 
@@ -66,8 +66,9 @@ All dependencies are automatically installed when you run `uv sync` (see Setup s
 
 ### Text Processing & Embeddings
 
-- **sentence-transformers** (>=2.0.0): Required for Hugging Face sentence embeddings
+- **sentence-transformers** (>=5.4): Required for Hugging Face sentence embeddings
   - Used in: `02_iterating-with-data.ipynb` - creating embedding indexes on transcript text
+  - Used in: `app.py` - CLIP and sentence embedding indexes on the class schema
 
 ### Audio Processing & Transcription
 
@@ -95,6 +96,8 @@ This project contains three progressive notebooks that build on each other. **Ru
 - `01_data-centric-workflows.ipynb` - Act 1: Data-centric Workflows
 - `02_iterating-with-data.ipynb` - Act 2: Iterating with Data
 - `03_generate-from-data.ipynb` - Act 3: Generate New Content from Data
+
+Acts 1–3 build the `primetime-workshop` directory one column at a time. `04_schema-tour.ipynb` is a separate, short tour of the same pipeline declared as classes in `app.py`. It applies that schema to the `primetime-classes` directory, so it does not change the tables from the acts. Open the dashboard from a terminal with `pxt dashboard` before the insert cell.
 
 ## Running Notebooks
 

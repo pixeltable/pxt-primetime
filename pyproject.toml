@@ -2,13 +2,13 @@
 name = "pxt-primetime"
 version = "0.1.0"
 description = "Build multimodal AI applications with Pixeltable"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "pytube",
-    "pixeltable==0.5.2",
+    "pixeltable==0.7.26",
     "scenedetect",
     "opencv-python",
-    "sentence-transformers",
+    "sentence-transformers>=5.4",
     "ipykernel",
     "ipywidgets",
     "pip",
@@ -18,3 +18,8 @@ dependencies = [
     "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
 ]
 
+
+[[tool.pixeltable.database]]
+# The local database. vars.<name> sets the value of the ConfigVar called <name>, for example:
+# vars.media_dest = 's3://bucket/prefix'
+# A hosted database gets a second entry, with name = 'pxt://org:db'.
